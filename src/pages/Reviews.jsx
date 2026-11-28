@@ -101,35 +101,63 @@ const allReviews = [
 
 // ─── World map ────────────────────────────────────────────────────────────────
 // Dot-matrix world generated offline from real country shapes (dotted-map), so the
-// geography is accurate and the asset is a single static SVG (~7 KB gzipped).
-// Pin x/y are percentages of the map, projected from real coordinates.
-const MAP_PINS = [
-  { id: 'hq', name: 'Islamabad', note: 'HQ', x: 69.55, y: 47.49, hq: true, label: 'bottom' },
-  { id: 'us', name: 'United States', x: 20, y: 43.3, label: 'bottom' },
-  { id: 'ca', name: 'Canada', x: 21.36, y: 36.32, label: 'top' },
-  { id: 'pl', name: 'Poland', x: 53.64, y: 34.92, label: 'bottom' },
-  { id: 'tt', name: 'Trinidad & Tobago', x: 30.91, y: 60.06, label: 'right' },
+// geography is accurate and the asset is a single static SVG (~8 KB gzipped).
+// Pin x/y are percentages of the map, projected from real city coordinates.
+const MAP_HQ = { name: 'Islamabad', x: 69.55, y: 47.49 };
+const MAP_CLIENTS = [
+  // North America & Caribbean
+  { x: 27.27, y: 43.3, arc: true }, // New York
+  { x: 14.09, y: 47.49, arc: true }, // Los Angeles
+  { x: 23.18, y: 41.9 }, // Chicago
+  { x: 21.36, y: 50.29 }, // Houston
+  { x: 25.45, y: 51.68 }, // Miami
+  { x: 25.45, y: 40.51, arc: true }, // Toronto
+  { x: 13.18, y: 36.32 }, // Vancouver
+  { x: 20.45, y: 55.87 }, // Mexico City
+  { x: 30.91, y: 60.06 }, // Port of Spain
+  // South America
+  { x: 27.27, y: 62.86 }, // Bogotá
+  { x: 35, y: 78.22, arc: true }, // São Paulo
+  { x: 31.36, y: 83.81 }, // Buenos Aires
+  // Europe
+  { x: 48.18, y: 34.92, arc: true }, // London
+  { x: 49.09, y: 37.71 }, // Paris
+  { x: 52.27, y: 33.52 }, // Berlin
+  { x: 54.55, y: 34.92 }, // Warsaw
+  { x: 47.27, y: 43.3 }, // Madrid
+  { x: 53.18, y: 27.94 }, // Stockholm
+  // Middle East & Africa
+  { x: 64.55, y: 51.68, arc: true }, // Dubai
+  { x: 61.36, y: 53.08 }, // Riyadh
+  { x: 57.27, y: 48.89 }, // Cairo
+  { x: 49.09, y: 62.86 }, // Lagos
+  { x: 59.09, y: 65.65 }, // Nairobi
+  { x: 56.36, y: 79.62, arc: true }, // Johannesburg
+  // Asia-Pacific
+  { x: 69.55, y: 55.87 }, // Mumbai
+  { x: 77.73, y: 64.25, arc: true }, // Singapore
+  { x: 80.91, y: 54.48 }, // Hong Kong
+  { x: 88.18, y: 46.09, arc: true }, // Tokyo
+  { x: 91.36, y: 83.81, arc: true }, // Sydney
+  { x: 98.18, y: 85.21 }, // Auckland
 ];
 const MAP_W = 110;
 const MAP_H = 62;
 const toMap = (p) => ({ x: (p.x / 100) * MAP_W, y: (p.y / 100) * MAP_H });
 
-const LABEL_POS = {
-  top: 'bottom-full left-1/2 mb-2 -translate-x-1/2',
-  bottom: 'top-full left-1/2 mt-2 -translate-x-1/2',
-  right: 'left-full top-1/2 ml-2 -translate-y-1/2',
-};
-
 const WorldMap = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
-  const hq = toMap(MAP_PINS[0]);
+  const hq = toMap(MAP_HQ);
+  const arcs = MAP_CLIENTS.filter((c) => c.arc);
 
   return (
     <div ref={ref} className="rounded-[28px] bg-white p-4 ring-1 ring-az-line sm:p-6">
       <div className="mb-3 flex items-center justify-between px-1">
         <span className="font-jakarta text-sm font-bold text-az-ink">Where our clients are</span>
-        <span className="rounded-full bg-az-mist px-3 py-1 text-xs font-semibold text-az-blue ring-1 ring-az-line">Clients in 4 countries</span>
+        <span className="flex items-center gap-1.5 rounded-full bg-az-mist px-3 py-1 text-xs font-semibold text-az-blue ring-1 ring-az-line">
+          <Globe2 size={12} /> Clients worldwide
+        </span>
       </div>
 
       <div className="relative aspect-[110/62] w-full">
@@ -142,54 +170,59 @@ const WorldMap = () => {
               <stop offset="1" stopColor="#106DFF" />
             </linearGradient>
           </defs>
-          {MAP_PINS.slice(1).map((pin, i) => {
-            const t = toMap(pin);
-            const mx = (hq.x + t.x) / 2;
+          {arcs.map((c, i) => {
+            const t = toMap(c);
             const dist = Math.hypot(hq.x - t.x, hq.y - t.y);
-            const my = (hq.y + t.y) / 2 - dist * (0.18 + dist * 0.005); // longer routes arc higher
+            const mx = (hq.x + t.x) / 2;
+            const my = (hq.y + t.y) / 2 - dist * (0.18 + dist * 0.004); // longer routes arc higher
             return (
               <motion.path
-                key={pin.id}
+                key={i}
                 d={`M ${hq.x} ${hq.y} Q ${mx} ${my} ${t.x} ${t.y}`}
                 fill="none"
                 stroke="url(#mapArc)"
-                strokeWidth="0.35"
+                strokeWidth="0.3"
                 strokeLinecap="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={isInView ? { pathLength: 1, opacity: 0.9 } : {}}
-                transition={{ duration: 1.4, delay: 0.3 + i * 0.25, ease: [0.45, 0, 0.55, 1] }}
+                animate={isInView ? { pathLength: 1, opacity: 0.75 } : {}}
+                transition={{ duration: 1.3, delay: 0.3 + i * 0.12, ease: [0.45, 0, 0.55, 1] }}
               />
             );
           })}
         </svg>
 
-        {MAP_PINS.map((pin, i) => (
-          <motion.div
-            key={pin.id}
+        {MAP_CLIENTS.map((c, i) => (
+          <motion.span
+            key={i}
             className="absolute"
-            style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-            initial={{ opacity: 0, scale: 0.4 }}
+            style={{ left: `${c.x}%`, top: `${c.y}%` }}
+            initial={{ opacity: 0, scale: 0.3 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ type: 'spring', stiffness: 260, damping: 18, delay: pin.hq ? 0.1 : 1.2 + i * 0.2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.6 + i * 0.04 }}
           >
             <span className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">
-              <span className={`demo-ring absolute inset-0 rounded-full ${pin.hq ? 'bg-az-blue/30' : 'bg-az-violet/25'}`} />
-              <span
-                className={`relative block rounded-full ring-[3px] ring-white shadow-[0_4px_12px_-2px_rgba(16,109,255,0.6)] ${
-                  pin.hq ? 'h-4 w-4 bg-azync' : 'h-2.5 w-2.5 bg-az-violet'
-                }`}
-              />
-              <span
-                className={`absolute whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-az-ink shadow-[0_6px_16px_-6px_rgba(16,24,40,0.25)] ring-1 ring-az-line ${LABEL_POS[pin.label]} ${
-                  pin.hq ? '' : 'hidden sm:block'
-                }`}
-              >
-                {pin.name}
-                {pin.note && <span className="ml-1.5 rounded-full bg-azync px-1.5 py-px text-[9px] font-bold text-white">{pin.note}</span>}
-              </span>
+              {c.arc && <span className="demo-ring absolute inset-0 rounded-full bg-az-violet/25" style={{ animationDelay: `${(i % 5) * 0.3}s` }} />}
+              <span className={`relative block rounded-full bg-az-violet ring-2 ring-white ${c.arc ? 'h-2.5 w-2.5' : 'h-2 w-2'}`} />
             </span>
-          </motion.div>
+          </motion.span>
         ))}
+
+        <motion.div
+          className="absolute"
+          style={{ left: `${MAP_HQ.x}%`, top: `${MAP_HQ.y}%` }}
+          initial={{ opacity: 0, scale: 0.4 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.1 }}
+        >
+          <span className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">
+            <span className="demo-ring absolute inset-0 rounded-full bg-az-blue/30" />
+            <span className="relative block h-4 w-4 rounded-full bg-azync ring-[3px] ring-white shadow-[0_4px_12px_-2px_rgba(16,109,255,0.6)]" />
+            <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-az-ink shadow-[0_6px_16px_-6px_rgba(16,24,40,0.25)] ring-1 ring-az-line">
+              {MAP_HQ.name}
+              <span className="ml-1.5 rounded-full bg-azync px-1.5 py-px text-[9px] font-bold text-white">HQ</span>
+            </span>
+          </span>
+        </motion.div>
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2 px-1">
@@ -197,7 +230,7 @@ const WorldMap = () => {
           <span className="h-2 w-2 rounded-full bg-azync" /> Headquarters
         </span>
         <span className="flex items-center gap-1.5 rounded-full bg-az-mist px-3 py-1 text-[11px] font-semibold text-az-ink ring-1 ring-az-line">
-          <span className="h-2 w-2 rounded-full bg-az-violet" /> Client countries
+          <span className="h-2 w-2 rounded-full bg-az-violet" /> Clients around the world
         </span>
       </div>
     </div>

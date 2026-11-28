@@ -27,6 +27,7 @@ const Home = () => {
                 "alternateName": ["AZync", "azyncsolutions", "azyncsolutions.com"],
                 "foundingDate": "2026-03",
                 "url": "https://www.azyncsolutions.com",
+                "telephone": "+1-929-652-7430",
                 "logo": "https://www.azyncsolutions.com/favicon.png",
                 "description": "AZync Solutions builds custom software, web, and mobile products for startups and businesses.",
                 "address": {

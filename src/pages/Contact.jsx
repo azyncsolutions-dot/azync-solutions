@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
-import { Mail, MapPin, MessageSquare, Clock, ArrowRight } from 'lucide-react';
+import { Mail, MapPin, MessageSquare, Clock, ArrowRight, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { faqs } from '../data/faq';
+import { PHONE } from '../data/site';
 import Badge from '../components/ui/Badge';
-import Button from '../components/ui/Button';
 
 const Contact = () => {
   const { register, handleSubmit, formState: { errors }, reset } = useForm();
@@ -85,6 +85,20 @@ const Contact = () => {
                     <p className="text-brand-gray">
                       <a href="mailto:azyncsolutions@gmail.com" className="hover:text-brand-blue transition-colors">
                         azyncsolutions@gmail.com
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-full bg-[rgba(33,150,243,0.1)] text-brand-blue flex items-center justify-center shrink-0">
+                    <Phone size={24} />
+                  </div>
+                  <div>
+                    <h4 className="font-jakarta font-bold text-brand-dark text-lg mb-1">Call Us</h4>
+                    <p className="text-brand-gray">
+                      <a href={`tel:${PHONE.tel}`} className="hover:text-brand-blue transition-colors">
+                        {PHONE.display}
                       </a>
                     </p>
                   </div>

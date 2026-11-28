@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Zap, ArrowUp } from 'lucide-react';
+import { ArrowUp, Phone, Mail } from 'lucide-react';
 import { FaLinkedin, FaInstagram, FaGithub } from 'react-icons/fa';
 import { SiUpwork } from 'react-icons/si';
 import Button from '../ui/Button';
 import logo1 from '../../assets/logo1.jpeg';
+import { PHONE } from '../../data/site';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -27,6 +28,24 @@ const Footer = () => {
             <p className="text-brand-gray text-sm leading-relaxed max-w-sm">
               AI voice agents and software automation studio founded in March 2026. Building practical digital solutions for businesses worldwide.
             </p>
+            <ul className="flex flex-col gap-2.5">
+              <li>
+                <a href={`tel:${PHONE.tel}`} className="inline-flex items-center gap-2.5 text-sm font-semibold text-white transition-colors hover:text-brand-blue">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(33,150,243,0.12)] text-brand-blue">
+                    <Phone size={15} />
+                  </span>
+                  {PHONE.display}
+                </a>
+              </li>
+              <li>
+                <a href="mailto:azyncsolutions@gmail.com" className="inline-flex items-center gap-2.5 text-sm text-brand-gray transition-colors hover:text-brand-blue">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(33,150,243,0.12)] text-brand-blue">
+                    <Mail size={15} />
+                  </span>
+                  azyncsolutions@gmail.com
+                </a>
+              </li>
+            </ul>
             <div className="flex items-center gap-3 mt-2 flex-wrap">
               <a href="https://www.upwork.com/freelancers/alis775?mp_source=share" target="_blank" rel="noopener noreferrer" title="Upwork Profile" className="w-10 h-10 rounded-full bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-brand-gray hover:text-green-400 hover:bg-[rgba(74,222,128,0.1)] transition-colors">
                 <SiUpwork size={20} />
