@@ -3,8 +3,9 @@ import { RILEY_LIVE_URL } from '../../data/site';
 import { cn } from '../../utils/cn';
 
 /**
- * Opens the live Riley voice demo in a new tab.
- * tone="light" for light backgrounds, tone="dark" for dark sections, tone="link" for inline text links.
+ * Opens the live Riley voice demo in a new tab. Styled in the AZync logo gradient
+ * (#106DFF → #4517EA). tone="light" | "dark" set the focus-ring offset for the
+ * background it sits on; tone="link" is the inline text-link version.
  */
 const TalkToRiley = ({ tone = 'light', className, children = 'Talk to Riley live' }) => {
   if (tone === 'link') {
@@ -14,13 +15,13 @@ const TalkToRiley = ({ tone = 'light', className, children = 'Talk to Riley live
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          'group/talk inline-flex w-fit items-center gap-1.5 rounded-lg text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
+          'group/talk inline-flex w-fit items-center gap-1.5 rounded-lg text-sm font-semibold text-az-blue transition-colors hover:text-az-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-az-blue',
           className,
         )}
       >
         <span className="relative flex h-2 w-2">
-          <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-          <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="absolute inset-0 animate-ping rounded-full bg-az-blue opacity-50 motion-reduce:animate-none" />
+          <span className="relative h-2 w-2 rounded-full bg-azync" />
         </span>
         {children}
         <ArrowUpRight size={15} className="transition-transform duration-300 group-hover/talk:-translate-y-0.5 group-hover/talk:translate-x-0.5" />
@@ -33,19 +34,17 @@ const TalkToRiley = ({ tone = 'light', className, children = 'Talk to Riley live
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group/talk relative inline-flex items-center gap-3 rounded-[12px] py-2.5 pl-2.5 pr-5 font-inter text-[15px] font-semibold transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
-        tone === 'dark'
-          ? 'bg-white text-[#050915] shadow-[0_10px_40px_-10px_rgba(52,211,153,0.6)] focus-visible:ring-emerald-400 focus-visible:ring-offset-[#050915]'
-          : 'bg-[#0B1430] text-white shadow-[0_10px_30px_-8px_rgba(11,20,48,0.6)] hover:shadow-[0_14px_40px_-8px_rgba(33,150,243,0.55)] focus-visible:ring-brand-blue',
+        'group/talk relative inline-flex items-center gap-3 rounded-[12px] bg-azync py-2.5 pl-2.5 pr-5 font-inter text-[15px] font-semibold text-white shadow-[0_10px_28px_-10px_rgba(16,109,255,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgba(69,23,234,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-az-blue focus-visible:ring-offset-2',
+        tone === 'dark' && 'focus-visible:ring-white focus-visible:ring-offset-brand-dark',
         className,
       )}
     >
-      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white">
-        <span className="absolute inset-0 animate-ping-slow rounded-full bg-emerald-400/60" />
+      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white ring-1 ring-white/30">
+        <span className="absolute inset-0 animate-ping-slow rounded-full bg-white/30" />
         <Mic size={15} className="relative" />
       </span>
       {children}
-      <ArrowUpRight size={16} className="opacity-60 transition-transform duration-300 group-hover/talk:-translate-y-0.5 group-hover/talk:translate-x-0.5" />
+      <ArrowUpRight size={16} className="opacity-80 transition-transform duration-300 group-hover/talk:-translate-y-0.5 group-hover/talk:translate-x-0.5" />
     </a>
   );
 };
