@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -60,5 +58,244 @@
 
   .blob-2 {
     background: radial-gradient(circle, rgba(63,81,181,0.10) 0%, transparent 70%);
+  }
+
+  /* Gradient headline text — dark backgrounds. Static on purpose: animating
+     background-position repaints text every frame. */
+  .text-gradient-live {
+    background: linear-gradient(90deg, #60A5FA 0%, #22D3EE 45%, #A5B4FC 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Exact AZync logo gradient as text */
+  .text-azync {
+    background: linear-gradient(90deg, #106DFF 0%, #4517EA 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Gradient headline text — light backgrounds (AA contrast on #F4F7FC) */
+  .text-gradient-animated {
+    background: linear-gradient(90deg, #1565C0 0%, #2196F3 50%, #3F51B5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-grid-light {
+    background-image:
+      linear-gradient(rgba(21, 101, 192, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(21, 101, 192, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ───────────── Live product demos ─────────────
+   Every animation here touches only transform / opacity (GPU-composited).
+   Demos set data-active="false" when off-screen → everything inside pauses. */
+@layer components {
+  .demo {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #0B1533;
+    font-size: 13px;
+    background:
+      radial-gradient(90% 70% at 10% 0%, rgba(16, 109, 255, 0.08), transparent 60%),
+      radial-gradient(70% 60% at 100% 100%, rgba(69, 23, 234, 0.07), transparent 60%),
+      #F6F8FE;
+  }
+  .demo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(11, 21, 51, 0.09) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black, transparent);
+  }
+  .demo[data-active='false'] *,
+  .demo[data-active='false'] *::before,
+  .demo[data-active='false'] *::after {
+    animation-play-state: paused !important;
+  }
+  .demo-panel {
+    border-radius: 16px;
+    border: 1px solid #E4E9F4;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -20px rgba(16, 64, 180, 0.28);
+  }
+  .demo-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8A97B4;
+  }
+  /* entrance used by every element that appears in a demo */
+  .demo-in {
+    animation: demo-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .demo-pop {
+    animation: demo-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  /* streamed words: each <span> fades up with its own delay */
+  .demo-word {
+    display: inline-block;
+    animation: demo-word 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .demo-check {
+    stroke-dasharray: 24;
+    animation: demo-draw 0.45s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .demo-spin {
+    animation: demo-rotate 0.9s linear infinite;
+  }
+  .demo-bar {
+    transform-origin: 50% 100%;
+    animation: demo-eq var(--d, 0.9s) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .demo-dots > span {
+    animation: demo-dot 1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .demo-dots > span:nth-child(2) { animation-delay: 0.15s; }
+  .demo-dots > span:nth-child(3) { animation-delay: 0.3s; }
+  .demo-ring {
+    animation: demo-ring 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .demo-beam {
+    animation: demo-beam 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .demo-sweep {
+    animation: demo-sweep 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .demo-orbit {
+    animation: demo-rotate 40s linear infinite;
+  }
+}
+
+@keyframes demo-rotate {
+  to { transform: rotate(360deg); }
+}
+/* Sections scrolled out of view freeze all their animations (see usePauseOffscreen). */
+section[data-offscreen='true'] *,
+section[data-offscreen='true'] *::before,
+section[data-offscreen='true'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* SVG ping used on the Reviews world map (CSS instead of per-dot JS animation) */
+.svg-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svg-ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes svg-ping {
+  0% { transform: scale(1); opacity: 0.5; }
+  60% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes demo-rise {
+  from { transform: scaleY(0); }
+}
+.demo-flowdot {
+  animation: demo-flowdot 0.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes demo-flowdot {
+  from { transform: translateX(-6px); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translateX(40px); opacity: 0; }
+}
+
+@keyframes demo-grow {
+  from { transform: scaleX(0); }
+}
+@keyframes demo-gauge {
+  from { stroke-dashoffset: var(--from); }
+}
+@keyframes demo-move {
+  0% { offset-distance: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes demo-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes demo-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes demo-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes demo-word {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes demo-draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes demo-eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+@keyframes demo-dot {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes demo-ring {
+  from { opacity: 0.6; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+@keyframes demo-beam {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes demo-sweep {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(250%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo *,
+  .demo *::before,
+  .demo *::after,
+  .animate-aurora,
+  .animate-aurora-slow,
+  .animate-kenburns,
+  .animate-float,
+  .animate-float-slow,
+  .animate-ping-slow,
+  .animate-eq,
+  .animate-marquee,
+  .svg-ping {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

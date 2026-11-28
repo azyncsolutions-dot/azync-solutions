@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Zap } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../utils/cn';
 import Button from '../ui/Button';
-import faviconLogo from '../../../public/favicon.png';
+const faviconLogo = '/logo-256.webp';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -47,7 +47,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center group">
-            <img src={faviconLogo} alt="AZync Solutions Logo" className="h-20 md:h-24 w-auto object-contain" />
+            <img src={faviconLogo} alt="AZync Solutions Logo" width="96" height="96" fetchPriority="high" className="h-20 md:h-24 w-auto object-contain" />
           </Link>
 
           {/* Desktop Nav */}

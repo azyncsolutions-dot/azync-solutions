@@ -4,7 +4,8 @@ import HomeHero from '../components/sections/HomeHero';
 import StatsBar from '../components/sections/StatsBar';
 import ServicesOverview from '../components/sections/ServicesOverview';
 import WhyChooseUs from '../components/sections/WhyChooseUs';
-import FeaturedProjects from '../components/sections/FeaturedProjects';
+import ProductShowcase from '../components/sections/ProductShowcase';
+import VideoShowcase from '../components/sections/VideoShowcase';
 import Testimonials from '../components/sections/Testimonials';
 import TechStack from '../components/sections/TechStack';
 import CTABanner from '../components/sections/CTABanner';
@@ -52,9 +53,10 @@ const Home = () => {
       
       <HomeHero />
       <StatsBar />
+      <ProductShowcase />
+      <VideoShowcase />
       <ServicesOverview />
       <WhyChooseUs />
-      <FeaturedProjects />
       <Testimonials />
       <TechStack />
       <CTABanner />

@@ -189,23 +189,22 @@ const WhiteCard = ({ review }) => (
 );
 
 // ─── Infinite Marquee Row ─────────────────────────────────────────────────────
+// Pure-CSS marquee (GPU-composited): two identical copies scrolled by -50%.
+// Replaces a JS-driven infinite animation that ran on the main thread every frame.
 const MarqueeRow = ({ reviews, direction = 'left', CardComponent, speed = 40 }) => {
-  const doubled = [...reviews, ...reviews, ...reviews];
-  const totalWidth = doubled.length * (380 + 32); // card width + mx-4*2
-  const duration = totalWidth / speed;
+  const doubled = [...reviews, ...reviews];
+  const duration = (reviews.length * (380 + 32)) / speed;
 
   return (
     <div className="overflow-hidden py-3 group">
-      <motion.div
-        className="flex"
-        animate={{ x: direction === 'left' ? [-totalWidth / 3, 0] : [0, -totalWidth / 3] }}
-        transition={{ repeat: Infinity, repeatType: 'loop', duration, ease: 'linear' }}
-        style={{ width: `${totalWidth}px` }}
+      <div
+        className="flex w-max animate-marquee group-hover:[animation-play-state:paused]"
+        style={{ animationDuration: `${duration}s`, animationDirection: direction === 'left' ? 'reverse' : 'normal' }}
       >
         {doubled.map((review, i) => (
           <CardComponent key={`${review.id}-${i}`} review={review} />
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 };

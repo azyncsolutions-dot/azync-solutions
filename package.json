@@ -8,7 +8,8 @@
     "build": "vite build && npm run prerender",
     "prerender": "node scripts/prerender.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "posters": "node scripts/generate-posters.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@remotion/player": "4.0.547",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
@@ -35,6 +37,7 @@
     "globals": "^17.6.0",
     "postcss": "^8.5.15",
     "puppeteer-core": "^25.13.0",
+    "remotion": "4.0.547",
     "tailwindcss": "^3.4.19",
     "vite": "^8.0.12",
     "vite-plugin-sitemap": "^0.8.2"

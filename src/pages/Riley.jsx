@@ -6,7 +6,12 @@ import Badge from '../components/ui/Badge';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 
-import whatsappVideo from '../assets/WhatsApp Video 2026-10-09 at 9.45.35 PM.mp4';
+import TalkToRiley from '../components/ui/TalkToRiley';
+import VoiceDemo from '../components/demos/VoiceDemo';
+import { videos } from '../data/videos';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+
+const rileyFilm = videos.find((v) => v.id === 'AZync_AI_Voice_Receptionist');
 
 const steps = [
   {
@@ -36,6 +41,7 @@ const features = [
 ];
 
 const Riley = () => {
+  const wideDemo = useMediaQuery('(min-width: 768px)');
   return (
     <>
       <Helmet>
@@ -61,6 +67,7 @@ const Riley = () => {
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 mb-12">
+              <TalkToRiley />
               <Button to="/contact" variant="primary">Book a Call</Button>
               <a href="https://www.upwork.com/freelancers/alis775?mp_source=share" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-inter font-medium rounded-[10px] transition-all duration-300 ease-out border-2 border-brand-border bg-white text-brand-dark hover:border-brand-blue py-3 px-6 text-sm">
                 Hire Us on Upwork
@@ -71,12 +78,18 @@ const Riley = () => {
           {/* Video Player Section */}
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="max-w-4xl mx-auto rounded-3xl overflow-hidden border border-brand-border shadow-brand-lg bg-black relative flex flex-col">
             <div className="relative aspect-video w-full">
-              <video 
-                controls 
-                preload="metadata"
-                src={whatsappVideo} 
-                className="w-full h-full object-cover" 
-              />
+              {rileyFilm && (
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={rileyFilm.poster || undefined}
+                  src={rileyFilm.src}
+                  className="h-full w-full object-cover"
+                >
+                  Your browser can’t play this video.
+                </video>
+              )}
             </div>
             <div className="bg-brand-dark px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 text-left">
               <div className="flex items-center gap-3">
@@ -84,12 +97,35 @@ const Riley = () => {
                   <Play size={20} className="fill-brand-blue ml-0.5" />
                 </div>
                 <div>
-                  <h4 className="font-jakarta font-bold text-white text-sm">AI Voice Receptionist Schedules & Transfers Calls — 24/7 HVAC Intake</h4>
-                  <p className="text-white/60 text-xs">Live Voice AI Product Demonstration</p>
+                  <h4 className="font-jakarta font-bold text-white text-sm">AI Voice Receptionist in Action — 24/7 HVAC Call Handling</h4>
+                  <p className="text-white/60 text-xs">Answered on the first ring, transcribed live, triaged and booked{rileyFilm?.duration ? ` · ${rileyFilm.duration}` : ''}</p>
                 </div>
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Interactive call demo */}
+      <section className="bg-brand-light pb-24" aria-labelledby="riley-demo-title">
+        <div className="container mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <Badge className="mb-4">Try it</Badge>
+            <h2 id="riley-demo-title" className="text-3xl md:text-5xl font-jakarta font-bold text-brand-dark mb-4">
+              Watch Riley work a call
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-brand-gray">
+              Pick a scenario and watch Riley triage it and book the job. Then talk to Riley yourself in the live demo.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-[28px] bg-white p-1.5 shadow-[0_40px_100px_-40px_rgba(16,64,180,0.45)] ring-1 ring-az-line">
+            <div className="h-[440px] overflow-hidden rounded-[22px]">
+              <VoiceDemo wide={wideDemo} />
+            </div>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <TalkToRiley>Talk to Riley yourself</TalkToRiley>
+          </div>
         </div>
       </section>
 
@@ -193,6 +229,7 @@ const Riley = () => {
             Book a call with co-founders Ali & Zain to watch a live demonstration and integrate Riley into your phone system.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
+            <TalkToRiley tone="dark" />
             <Button to="/contact" variant="primary">Book a Call</Button>
             <a href="https://www.upwork.com/freelancers/alis775?mp_source=share" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-inter font-medium rounded-[10px] transition-all duration-300 ease-out border-2 border-white/20 bg-transparent text-white hover:bg-white/10 py-3 px-6 text-sm">Hire Us on Upwork</a>
           </div>

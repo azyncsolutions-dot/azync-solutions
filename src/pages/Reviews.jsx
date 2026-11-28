@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import worldDotsMap from '../assets/map/world-dots.svg';
 import { Star, BadgeCheck, Quote, Globe2, Users, Award, ArrowRight } from 'lucide-react';
 import Badge from '../components/ui/Badge';
 
@@ -98,131 +99,106 @@ const allReviews = [
   },
 ];
 
-// ─── World dot positions ──────────────────────────────────────────────────────
-const worldDots = [
-  { x: 66, y: 42, isHome: true, label: "Islamabad, Pakistan", size: 2.2 },
-  { x: 20, y: 36, label: "United States", size: 1.8 },
-  { x: 22, y: 27, label: "Canada", size: 1.6 },
-  { x: 52, y: 29, label: "Poland", size: 1.5 },
-  { x: 28, y: 53, label: "Trinidad & Tobago", size: 1.4 },
-  { x: 47, y: 28, size: 1.2 },
-  { x: 53, y: 34, size: 1.1 },
-  { x: 60, y: 27, size: 1.2 },
-  { x: 72, y: 38, size: 1.1 },
-  { x: 80, y: 40, size: 1.0 },
-  { x: 83, y: 48, size: 1.0 },
-  { x: 33, y: 46, size: 1.1 },
-  { x: 58, y: 44, size: 1.0 },
-  { x: 49, y: 46, size: 1.0 },
-  { x: 16, y: 44, size: 1.0 },
-  { x: 76, y: 32, size: 1.0 },
-  { x: 65, y: 50, size: 1.0 },
-  { x: 41, y: 32, size: 1.0 },
-  { x: 18, y: 55, size: 0.9 },
-  { x: 88, y: 28, size: 0.9 },
-  { x: 44, y: 18, size: 0.9 },
-  { x: 70, y: 28, size: 0.9 },
-  { x: 36, y: 38, size: 0.8 },
-  { x: 56, y: 18, size: 0.8 },
+// ─── World map ────────────────────────────────────────────────────────────────
+// Dot-matrix world generated offline from real country shapes (dotted-map), so the
+// geography is accurate and the asset is a single static SVG (~7 KB gzipped).
+// Pin x/y are percentages of the map, projected from real coordinates.
+const MAP_PINS = [
+  { id: 'hq', name: 'Islamabad', note: 'HQ', x: 69.55, y: 47.49, hq: true, label: 'bottom' },
+  { id: 'us', name: 'United States', x: 20, y: 43.3, label: 'bottom' },
+  { id: 'ca', name: 'Canada', x: 21.36, y: 36.32, label: 'top' },
+  { id: 'pl', name: 'Poland', x: 53.64, y: 34.92, label: 'bottom' },
+  { id: 'tt', name: 'Trinidad & Tobago', x: 30.91, y: 60.06, label: 'right' },
 ];
+const MAP_W = 110;
+const MAP_H = 62;
+const toMap = (p) => ({ x: (p.x / 100) * MAP_W, y: (p.y / 100) * MAP_H });
 
-// ─── SVG Map ──────────────────────────────────────────────────────────────────
+const LABEL_POS = {
+  top: 'bottom-full left-1/2 mb-2 -translate-x-1/2',
+  bottom: 'top-full left-1/2 mt-2 -translate-x-1/2',
+  right: 'left-full top-1/2 ml-2 -translate-y-1/2',
+};
+
 const WorldMap = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const hq = toMap(MAP_PINS[0]);
 
   return (
-    <div ref={ref} className="relative w-full aspect-[5/3]">
-      <svg viewBox="0 0 100 60" className="w-full h-full rounded-2xl overflow-hidden">
-        <defs>
-          <radialGradient id="bgGrad" cx="50%" cy="50%" r="60%">
-            <stop offset="0%" stopColor="#1A1A2E" />
-            <stop offset="100%" stopColor="#0d1120" />
-          </radialGradient>
-          <filter id="glow"><feGaussianBlur stdDeviation="0.6" /><feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        </defs>
+    <div ref={ref} className="rounded-[28px] bg-white p-4 ring-1 ring-az-line sm:p-6">
+      <div className="mb-3 flex items-center justify-between px-1">
+        <span className="font-jakarta text-sm font-bold text-az-ink">Where our clients are</span>
+        <span className="rounded-full bg-az-mist px-3 py-1 text-xs font-semibold text-az-blue ring-1 ring-az-line">Clients in 4 countries</span>
+      </div>
 
-        <rect width="100" height="60" fill="url(#bgGrad)" />
+      <div className="relative aspect-[110/62] w-full">
+        <img src={worldDotsMap} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full select-none" draggable="false" />
 
-        {/* Subtle grid */}
-        {[15, 30, 45, 60, 75, 90].map(x => <line key={`v${x}`} x1={x} y1="2" x2={x} y2="58" stroke="#2196F3" strokeWidth="0.06" opacity="0.15" />)}
-        {[15, 30, 45].map(y => <line key={`h${y}`} x1="2" y1={y} x2="98" y2={y} stroke="#2196F3" strokeWidth="0.06" opacity="0.15" />)}
-
-        {/* Continents */}
-        <path d="M7,14 L30,11 L34,16 L32,34 L25,42 L16,40 L8,30 L7,20 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-        <path d="M28,8 L36,7 L37,14 L30,15 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.15" opacity="0.6"/>
-        <path d="M20,43 L32,40 L36,48 L32,58 L22,56 L17,50 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-        <path d="M42,13 L56,11 L58,20 L54,26 L46,26 L42,20 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-        <path d="M44,26 L56,24 L60,36 L56,50 L46,52 L40,44 L40,34 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-        <path d="M56,10 L90,8 L92,18 L88,22 L70,24 L56,20 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-        <path d="M56,22 L74,22 L76,32 L68,36 L58,36 L54,28 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-        <path d="M74,18 L92,16 L94,26 L88,32 L76,32 L72,24 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-        <path d="M78,32 L86,30 L88,38 L82,42 L76,40 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.8"/>
-        <path d="M74,42 L90,40 L92,52 L82,54 L72,50 Z" fill="#1A1A2E" stroke="#2196F3" strokeWidth="0.2" opacity="0.85"/>
-
-        {/* Connection arcs from HQ */}
-        {isInView && [
-          { tx: 20, ty: 36 }, { tx: 22, ty: 27 }, { tx: 52, ty: 29 }, { tx: 28, ty: 53 },
-          { tx: 47, ty: 28 }, { tx: 72, ty: 38 }, { tx: 83, ty: 48 }, { tx: 33, ty: 46 },
-        ].map((dest, i) => {
-          const mx = (66 + dest.tx) / 2;
-          const my = Math.min(42, dest.ty) - 12;
-          return (
-            <motion.path
-              key={i}
-              d={`M 66 42 Q ${mx} ${my} ${dest.tx} ${dest.ty}`}
-              fill="none" stroke="#2196F3" strokeWidth="0.2" strokeDasharray="1 1" opacity="0.3"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 2, delay: 0.5 + i * 0.2, ease: 'easeInOut' }}
-            />
-          );
-        })}
-
-        {/* Dots */}
-        {worldDots.map((dot, i) => (
-          <g key={i}>
-            {isInView && (
-              <motion.circle
-                cx={dot.x} cy={dot.y} r={dot.isHome ? 3.5 : dot.size + 1}
-                fill="none" stroke="#2196F3" strokeWidth="0.25"
-                initial={{ scale: 0.5, opacity: 0 }}
-                animate={{ scale: [1, 2.5, 1], opacity: [0.5, 0, 0.5] }}
-                transition={{ duration: 3, repeat: Infinity, delay: i * 0.2 }}
+        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="mapArc" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#4517EA" />
+              <stop offset="1" stopColor="#106DFF" />
+            </linearGradient>
+          </defs>
+          {MAP_PINS.slice(1).map((pin, i) => {
+            const t = toMap(pin);
+            const mx = (hq.x + t.x) / 2;
+            const dist = Math.hypot(hq.x - t.x, hq.y - t.y);
+            const my = (hq.y + t.y) / 2 - dist * (0.18 + dist * 0.005); // longer routes arc higher
+            return (
+              <motion.path
+                key={pin.id}
+                d={`M ${hq.x} ${hq.y} Q ${mx} ${my} ${t.x} ${t.y}`}
+                fill="none"
+                stroke="url(#mapArc)"
+                strokeWidth="0.35"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={isInView ? { pathLength: 1, opacity: 0.9 } : {}}
+                transition={{ duration: 1.4, delay: 0.3 + i * 0.25, ease: [0.45, 0, 0.55, 1] }}
               />
-            )}
-            <motion.circle
-              cx={dot.x} cy={dot.y} r={dot.size}
-              fill={dot.isHome ? "#2196F3" : "#3F51B5"}
-              filter="url(#glow)"
-              initial={{ scale: 0 }}
-              animate={isInView ? { scale: 1 } : {}}
-              transition={{ type: 'spring', delay: 0.2 + i * 0.06 }}
-            />
-          </g>
-        ))}
+            );
+          })}
+        </svg>
 
-        {/* HQ label */}
-        {isInView && (
-          <motion.text
-            x={63} y={39} fontSize="2" fill="#2196F3" fontFamily="sans-serif" fontWeight="bold" textAnchor="end"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
+        {MAP_PINS.map((pin, i) => (
+          <motion.div
+            key={pin.id}
+            className="absolute"
+            style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+            initial={{ opacity: 0, scale: 0.4 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ type: 'spring', stiffness: 260, damping: 18, delay: pin.hq ? 0.1 : 1.2 + i * 0.2 }}
           >
-            HQ
-          </motion.text>
-        )}
-      </svg>
+            <span className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">
+              <span className={`demo-ring absolute inset-0 rounded-full ${pin.hq ? 'bg-az-blue/30' : 'bg-az-violet/25'}`} />
+              <span
+                className={`relative block rounded-full ring-[3px] ring-white shadow-[0_4px_12px_-2px_rgba(16,109,255,0.6)] ${
+                  pin.hq ? 'h-4 w-4 bg-azync' : 'h-2.5 w-2.5 bg-az-violet'
+                }`}
+              />
+              <span
+                className={`absolute whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-az-ink shadow-[0_6px_16px_-6px_rgba(16,24,40,0.25)] ring-1 ring-az-line ${LABEL_POS[pin.label]} ${
+                  pin.hq ? '' : 'hidden sm:block'
+                }`}
+              >
+                {pin.name}
+                {pin.note && <span className="ml-1.5 rounded-full bg-azync px-1.5 py-px text-[9px] font-bold text-white">{pin.note}</span>}
+              </span>
+            </span>
+          </motion.div>
+        ))}
+      </div>
 
-      {/* Legend overlay */}
-      <div className="absolute bottom-4 left-4 flex gap-2">
-        <div className="flex items-center gap-1.5 bg-brand-dark/90 px-3 py-1.5 rounded-lg border border-brand-blue/30 backdrop-blur-sm">
-          <span className="w-2 h-2 rounded-full bg-brand-blue shadow-[0_0_6px_#2196F3]" />
-          <span className="text-white/70 text-[10px] font-medium">HQ</span>
-        </div>
-        <div className="flex items-center gap-1.5 bg-brand-dark/90 px-3 py-1.5 rounded-lg border border-brand-indigo/30 backdrop-blur-sm">
-          <span className="w-2 h-2 rounded-full bg-brand-indigo shadow-[0_0_6px_#3F51B5]" />
-          <span className="text-white/70 text-[10px] font-medium">Global Clients</span>
-        </div>
+      <div className="mt-3 flex flex-wrap gap-2 px-1">
+        <span className="flex items-center gap-1.5 rounded-full bg-az-mist px-3 py-1 text-[11px] font-semibold text-az-ink ring-1 ring-az-line">
+          <span className="h-2 w-2 rounded-full bg-azync" /> Headquarters
+        </span>
+        <span className="flex items-center gap-1.5 rounded-full bg-az-mist px-3 py-1 text-[11px] font-semibold text-az-ink ring-1 ring-az-line">
+          <span className="h-2 w-2 rounded-full bg-az-violet" /> Client countries
+        </span>
       </div>
     </div>
   );
@@ -516,7 +492,7 @@ const Reviews = () => {
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2, type: 'spring' }}
-              className="relative rounded-2xl overflow-hidden shadow-brand-lg"
+              className="relative rounded-[28px] shadow-brand-lg"
             >
               <WorldMap />
             </motion.div>
@@ -577,16 +553,8 @@ const Reviews = () => {
       {/* ── CTA ──────────────────────────────────────────────── */}
       <section className="py-24 bg-brand-dark relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <motion.div
-            className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-brand-gradient-soft blur-[120px]"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 8, repeat: Infinity }}
-          />
-          <motion.div
-            className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-brand-gradient-soft blur-[100px]"
-            animate={{ scale: [1.2, 1, 1.2] }}
-            transition={{ duration: 6, repeat: Infinity }}
-          />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-brand-gradient-soft blur-[120px] animate-aurora" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-brand-gradient-soft blur-[100px] animate-aurora-slow" />
         </div>
 
         <div className="container mx-auto px-4 text-center relative z-10">

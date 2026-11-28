@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { MotionConfig } from 'framer-motion';
 import Layout from './components/common/Layout';
 
 // Lazy load pages for better performance
@@ -18,6 +19,9 @@ const Reviews = lazy(() => import('./pages/Reviews'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Riley = lazy(() => import('./pages/Riley'));
+// Dev-only frame inspector for the Remotion compositions (stripped from production builds)
+const FramesPreview = import.meta.env.DEV ? lazy(() => import('./dev/FramesPreview')) : null;
+const DemosPreview = import.meta.env.DEV ? lazy(() => import('./dev/DemosPreview')) : null;
 
 // Simple loading fallback
 const LoadingFallback = () => (
@@ -32,9 +36,13 @@ const LoadingFallback = () => (
 const App = () => {
   return (
     <HelmetProvider>
+      {/* Every Framer Motion animation honours the visitor's reduced-motion setting */}
+      <MotionConfig reducedMotion="user">
       <Router>
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
+            {FramesPreview && <Route path="__frames" element={<FramesPreview />} />}
+            {DemosPreview && <Route path="__demos" element={<DemosPreview />} />}
             <Route path="/" element={<Layout />}>
               <Route index element={<Home />} />
               <Route path="about" element={<About />} />
@@ -54,6 +62,7 @@ const App = () => {
           </Routes>
         </Suspense>
       </Router>
+      </MotionConfig>
     </HelmetProvider>
   );
 };

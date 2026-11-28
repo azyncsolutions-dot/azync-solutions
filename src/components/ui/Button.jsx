@@ -9,6 +9,7 @@ const Button = ({ children, variant = 'primary', className, to, href, onClick, t
   const variants = {
     primary: "bg-brand-gradient text-white shadow-brand hover:shadow-[0_6px_20px_rgba(33,150,243,0.50)] hover:-translate-y-[2px] px-6 py-3",
     ghost: "border-2 border-brand-blue text-brand-blue bg-transparent hover:bg-brand-blue hover:text-white px-6 py-[10px]",
+    outline: "border-2 border-brand-border bg-white/70 text-brand-dark backdrop-blur hover:border-brand-blue hover:text-brand-blue hover:-translate-y-[2px] px-6 py-[10px]",
     coral: "bg-accent text-white shadow-[0_4px_14px_rgba(255,92,122,0.35)] hover:shadow-[0_6px_20px_rgba(255,92,122,0.5)] hover:-translate-y-[2px] px-6 py-3",
     white: "bg-white text-brand-deep shadow-card hover:shadow-brand-lg px-6 py-3 font-semibold",
     nav: "bg-brand-gradient text-white shadow-brand hover:shadow-[0_6px_20px_rgba(33,150,243,0.50)] hover:-translate-y-[2px] px-5 py-2 text-sm",

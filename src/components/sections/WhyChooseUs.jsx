@@ -59,46 +59,74 @@ const WhyChooseUs = () => {
             </motion.div>
           </div>
 
-          {/* Graphic / Abstract Illustration */}
-          <div className="w-full lg:w-1/2 relative h-[500px] flex items-center justify-center">
+          {/* How we deliver — built in code instead of a stock photo */}
+          <div className="relative flex w-full items-center justify-center lg:w-1/2">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative w-full max-w-md aspect-square"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ type: 'spring', stiffness: 80, damping: 18 }}
+              className="relative w-full max-w-md"
             >
-              <div className="absolute inset-0 bg-brand-gradient rounded-full opacity-10 animate-pulse" />
-              <div className="absolute inset-4 bg-brand-gradient rounded-full opacity-20" />
-              <div className="absolute inset-8 bg-brand-gradient rounded-full opacity-30" />
-              
-              <div className="absolute inset-0 flex items-center justify-center z-10">
-                <img 
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" 
-                  alt="Team collaboration" 
-                  className="w-4/5 h-4/5 object-cover rounded-2xl shadow-brand-lg"
-                />
+              <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(33,150,243,0.22),transparent)]" />
+              <div className="rounded-[28px] border border-brand-border bg-white p-6 shadow-brand-lg">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-deep">How we deliver</div>
+                    <div className="mt-1 font-jakarta text-xl font-bold text-brand-dark">Your project, start to launch</div>
+                  </div>
+                  <div className="flex -space-x-2">
+                    {['A', 'Z'].map((l) => (
+                      <span key={l} className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-brand-gradient font-jakarta text-sm font-bold text-white">
+                        {l}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <ol className="mt-6 space-y-3">
+                  {[
+                    { t: 'Discovery call', d: 'We map the problem and the numbers', done: true },
+                    { t: 'Design & prototype', d: 'Clickable flows before any code', done: true },
+                    { t: 'Build & integrate', d: 'Your CRM, phone system and tools', active: true },
+                    { t: 'Launch & support', d: 'Monitoring, fixes and improvements' },
+                  ].map((s, i) => (
+                    <motion.li
+                      key={s.t}
+                      initial={{ opacity: 0, x: 16 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.15 + i * 0.08, type: 'spring', stiffness: 120, damping: 18 }}
+                      className={`flex items-center gap-3.5 rounded-2xl p-3 ${s.active ? 'bg-brand-tint ring-1 ring-brand-blue/25' : ''}`}
+                    >
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                          s.done ? 'bg-emerald-500 text-white' : s.active ? 'bg-brand-gradient text-white' : 'bg-brand-light text-brand-gray'
+                        }`}
+                      >
+                        {s.done ? <CheckCircle2 size={18} /> : i + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-jakarta font-bold text-brand-dark">{s.t}</span>
+                        <span className="block text-sm text-brand-gray">{s.d}</span>
+                        {s.active && (
+                          <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white">
+                            <span className="block h-full w-[68%] origin-left rounded-full bg-brand-gradient" style={{ animation: 'demo-grow 1.4s 0.5s cubic-bezier(0.16,1,0.3,1) both' }} />
+                          </span>
+                        )}
+                      </span>
+                    </motion.li>
+                  ))}
+                </ol>
               </div>
 
-              {/* Decorative floating bits */}
-              <motion.div 
-                animate={{ y: [0, -15, 0] }}
-                transition={{ duration: 4, repeat: Infinity }}
-                className="absolute top-10 -right-5 w-20 h-20 bg-white rounded-xl shadow-brand-lg border border-brand-border flex items-center justify-center z-20"
-              >
-                 <div className="font-jakarta font-bold text-xs text-center text-gradient leading-tight px-1">Upwork Verified</div>
-              </motion.div>
-              <motion.div 
-                animate={{ y: [0, 15, 0] }}
-                transition={{ duration: 5, repeat: Infinity, delay: 1 }}
-                className="absolute bottom-10 -left-5 w-24 h-16 bg-white rounded-xl shadow-brand-lg border border-brand-border flex items-center justify-center z-20"
-              >
-                 <div className="flex gap-1">
-                   <div className="w-2 h-2 rounded-full bg-brand-blue" />
-                   <div className="w-2 h-2 rounded-full bg-brand-indigo" />
-                   <div className="w-2 h-2 rounded-full bg-brand-deep" />
-                 </div>
-              </motion.div>
+              <div className="absolute -right-6 top-[46%] animate-float rounded-2xl border border-brand-border bg-white px-4 py-2.5 shadow-brand-lg">
+                <div className="font-jakarta text-xs font-bold text-brand-dark">Founder-led</div>
+                <div className="text-[11px] text-brand-gray">You work with Ali &amp; Zain</div>
+              </div>
+              <div className="absolute -bottom-5 -left-4 animate-float-slow rounded-2xl border border-brand-border bg-white px-4 py-2.5 shadow-brand-lg" style={{ animationDelay: '-2s' }}>
+                <div className="font-jakarta text-xs font-bold text-gradient">Upwork Verified</div>
+                <div className="text-[11px] text-brand-gray">5.0 founder rating</div>
+              </div>
             </motion.div>
           </div>
 
