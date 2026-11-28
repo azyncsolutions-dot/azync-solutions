@@ -3,3 +3,6 @@ export const RILEY_LIVE_URL = 'https://hvac-voice-agent-kappa.vercel.app/demo/';
 
 // Main business phone line (shown on Contact page, footer, and in SEO structured data).
 export const PHONE = { display: '+1 (929) 652-7430', tel: '+19296527430', schema: '+1-929-652-7430' };
+
+// Calendly booking page (embedded on /contact#book; all "Book a Call" buttons point there).
+export const CALENDLY_URL = 'https://calendly.com/alishahzd025/30min';

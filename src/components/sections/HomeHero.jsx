@@ -95,7 +95,7 @@ const HomeHero = () => {
               <Button to="/riley" variant="primary">
                 Explore Riley AI
               </Button>
-              <Button to="/contact" variant="outline">
+              <Button to="/contact#book" variant="outline">
                 Book a Call
               </Button>
             </motion.div>

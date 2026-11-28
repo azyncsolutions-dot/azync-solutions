@@ -134,7 +134,7 @@ const ProductShowcase = ({ id = 'products', showFilmsLink = true }) => {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
-                  to="/contact"
+                  to="/contact#book"
                   className="inline-flex items-center gap-2 rounded-xl bg-azync px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(16,109,255,0.8)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-az-blue focus-visible:ring-offset-2"
                 >
                   Book a live demo <ArrowUpRight size={16} />

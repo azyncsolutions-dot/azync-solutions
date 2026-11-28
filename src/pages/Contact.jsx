@@ -1,18 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
-import { Mail, MapPin, MessageSquare, Clock, ArrowRight, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageSquare, Clock, ArrowRight, Phone, CalendarCheck } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { faqs } from '../data/faq';
 import { PHONE } from '../data/site';
 import Badge from '../components/ui/Badge';
+import CalendlyEmbed from '../components/ui/CalendlyEmbed';
 
 const Contact = () => {
   const { register, handleSubmit, formState: { errors }, reset } = useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const { hash } = useLocation();
+
+  // "Book a Call" buttons link to /contact#book — scroll the calendar into view.
+  useEffect(() => {
+    if (hash !== '#book') return undefined;
+    const t = setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return () => clearTimeout(t);
+  }, [hash]);
 
   const onSubmit = async (data) => {
     setIsSubmitting(true);
@@ -76,6 +86,20 @@ const Contact = () => {
               </p>
 
               <div className="flex flex-col gap-8 mb-12">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-full bg-azync text-white flex items-center justify-center shrink-0 shadow-[0_8px_20px_-8px_rgba(16,109,255,0.7)]">
+                    <CalendarCheck size={22} />
+                  </div>
+                  <div>
+                    <h4 className="font-jakarta font-bold text-brand-dark text-lg mb-1">Book a Call</h4>
+                    <p className="text-brand-gray">
+                      <a href="#book" className="font-semibold text-az-blue hover:text-az-violet transition-colors">
+                        Pick a time on our calendar →
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-full bg-[rgba(33,150,243,0.1)] text-brand-blue flex items-center justify-center shrink-0">
                     <Mail size={24} />
@@ -231,8 +255,24 @@ const Contact = () => {
         </div>
       </section>
 
+      {/* Booking */}
+      <section id="book" aria-labelledby="book-title" className="scroll-mt-24 bg-white py-24">
+        <div className="container mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <Badge className="mb-4">Book a call</Badge>
+            <h2 id="book-title" className="mb-4 font-jakarta text-3xl font-bold text-brand-dark md:text-5xl">
+              Pick a time that suits you
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-brand-gray">
+              A free 30-minute call to talk through your project, see Riley in action and agree on clear next steps.
+            </p>
+          </div>
+          <CalendlyEmbed />
+        </div>
+      </section>
+
       {/* FAQ Section */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-az-tint">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-3xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-jakarta font-bold text-brand-dark mb-4">

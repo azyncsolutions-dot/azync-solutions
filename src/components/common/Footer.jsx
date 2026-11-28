@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Phone, Mail } from 'lucide-react';
+import { ArrowUp, Phone, Mail, CalendarCheck } from 'lucide-react';
 import { FaLinkedin, FaInstagram, FaGithub } from 'react-icons/fa';
 import { SiUpwork } from 'react-icons/si';
 import Button from '../ui/Button';
@@ -44,6 +44,14 @@ const Footer = () => {
                   </span>
                   azyncsolutions@gmail.com
                 </a>
+              </li>
+              <li>
+                <Link to="/contact#book" className="inline-flex items-center gap-2.5 text-sm text-brand-gray transition-colors hover:text-brand-blue">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(33,150,243,0.12)] text-brand-blue">
+                    <CalendarCheck size={15} />
+                  </span>
+                  Book a 30-minute call
+                </Link>
               </li>
             </ul>
             <div className="flex items-center gap-3 mt-2 flex-wrap">
