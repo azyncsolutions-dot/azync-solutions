@@ -215,7 +215,7 @@ const Testimonials = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section ref={ref} className="py-28 bg-[#f8faff] relative overflow-hidden">
+    <section ref={ref} className="py-28 bg-az-tint relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[-80px] left-[10%] w-[500px] h-[500px] rounded-full bg-blue-100/50 blur-[100px]" />

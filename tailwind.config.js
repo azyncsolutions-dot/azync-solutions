@@ -23,6 +23,8 @@ export default {
           violet: '#4517EA',
           ink: '#0B1533',
           mist: '#F5F8FF',
+          tint: '#E9F0FB', // soft blue band used to separate sections from white ones
+          edge: '#D6E1F3',
           line: '#E4E9F4',
         },
       },

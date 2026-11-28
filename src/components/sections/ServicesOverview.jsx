@@ -6,7 +6,7 @@ import Card from '../ui/Card';
 
 const ServicesOverview = () => {
   return (
-    <section className="py-24 bg-white relative">
+    <section className="py-24 bg-az-tint relative">
       <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
         <div className="text-center mb-16">
           <motion.div

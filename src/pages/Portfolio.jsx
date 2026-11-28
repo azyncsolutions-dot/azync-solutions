@@ -17,7 +17,7 @@ const Portfolio = () => {
         <link rel="canonical" href="https://www.azyncsolutions.com/portfolio" />
       </Helmet>
 
-      <section className="relative overflow-hidden bg-brand-light pb-16 pt-32">
+      <section className="relative overflow-hidden bg-white pb-12 pt-32">
         <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,black,transparent)]" />
         <div className="container relative z-10 mx-auto max-w-7xl px-4 text-center md:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>

@@ -122,7 +122,7 @@ const VideoShowcase = ({ id = 'films' }) => {
   };
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative overflow-hidden bg-brand-light py-24 md:py-32">
+    <section id={id} aria-labelledby={`${id}-title`} className="relative overflow-hidden bg-white py-24 md:py-32">
       <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
       <div className="container relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <div className="mx-auto mb-14 max-w-3xl text-center md:mb-16">

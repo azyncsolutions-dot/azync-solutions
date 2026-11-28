@@ -33,7 +33,7 @@ const ProductCard = ({ product, index, isXL }) => {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ type: 'spring', stiffness: 90, damping: 20, delay: (index % 2) * 0.08 }}
       className={cn(
-        'group relative scroll-mt-28 overflow-hidden rounded-[28px] bg-az-line p-px shadow-[0_20px_50px_-30px_rgba(16,64,180,0.35)] transition-shadow duration-500 hover:shadow-[0_30px_70px_-30px_rgba(16,64,180,0.45)]',
+        'group relative scroll-mt-28 overflow-hidden rounded-[28px] bg-az-edge p-px shadow-[0_24px_60px_-28px_rgba(16,64,180,0.4)] transition-shadow duration-500 hover:shadow-[0_34px_80px_-28px_rgba(16,64,180,0.5)]',
         product.span,
       )}
     >
@@ -93,11 +93,11 @@ const Backdrop = () => (
 const ProductShowcase = ({ id = 'products', showFilmsLink = true }) => {
   const isXL = useMediaQuery('(min-width: 1280px)');
   return (
-    <div className="bg-brand-light px-2 sm:px-3 md:px-4">
+    <div className="bg-white px-2 py-4 sm:px-3 md:px-4 md:py-6">
       <section
         id={id}
         aria-labelledby={`${id}-title`}
-        className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-b from-white to-az-mist py-24 ring-1 ring-az-line md:rounded-[48px] md:py-32"
+        className="relative isolate overflow-hidden rounded-[32px] bg-az-tint py-24 ring-1 ring-az-edge md:rounded-[48px] md:py-32"
       >
         <Backdrop />
         <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
