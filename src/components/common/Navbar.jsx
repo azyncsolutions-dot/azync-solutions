@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../utils/cn';
 import Button from '../ui/Button';
+import { bookingIntent } from '../../utils/calendly';
 const faviconLogo = '/logo-256.webp';
 
 const navLinks = [
@@ -58,6 +59,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
+                  {...(link.path === '/contact' ? bookingIntent : {})}
                   className={cn(
                     'text-sm font-medium transition-colors relative py-2',
                     isActive ? 'text-brand-blue' : 'text-brand-dark hover:text-brand-blue'
@@ -78,7 +80,7 @@ const Navbar = () => {
           {/* CTA & Mobile Toggle */}
           <div className="flex items-center gap-4">
             <div className="hidden md:block">
-              <Button to="/contact" variant="coral" className="py-2 px-5 text-sm">
+              <Button to="/contact" variant="coral" className="py-2 px-5 text-sm" {...bookingIntent}>
                 Get a Free Quote
               </Button>
             </div>
@@ -108,6 +110,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
+                  {...(link.path === '/contact' ? bookingIntent : {})}
                   className={cn(
                     'text-lg font-medium py-2 border-b border-brand-light',
                     location.pathname === link.path ? 'text-brand-blue' : 'text-brand-dark'
@@ -116,7 +119,7 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
-              <Button to="/contact" variant="primary" className="mt-4 w-full">
+              <Button to="/contact" variant="primary" className="mt-4 w-full" {...bookingIntent}>
                 Get a Free Quote
               </Button>
             </div>

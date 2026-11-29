@@ -8,7 +8,6 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { faqs } from '../data/faq';
 import { PHONE } from '../data/site';
 import Badge from '../components/ui/Badge';
-import CalendlyEmbed from '../components/ui/CalendlyEmbed';
 
 const Contact = () => {
   const { register, handleSubmit, formState: { errors }, reset } = useForm();
@@ -17,10 +16,12 @@ const Contact = () => {
   const [openFaq, setOpenFaq] = useState(0);
   const { hash } = useLocation();
 
-  // "Book a Call" buttons link to /contact#book — scroll the calendar into view.
+  // "Book a Call" buttons link to /contact#book — jump straight to the calendar.
+  // An instant jump (not a smooth scroll) matters: Chrome pauses rendering of
+  // off-screen third-party frames, so the calendar only renders once it's on screen.
   useEffect(() => {
     if (hash !== '#book') return undefined;
-    const t = setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    const t = setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'instant', block: 'start' }), 0);
     return () => clearTimeout(t);
   }, [hash]);
 
@@ -255,21 +256,8 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Booking */}
-      <section id="book" aria-labelledby="book-title" className="scroll-mt-24 bg-white py-24">
-        <div className="container mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
-          <div className="mb-10 text-center">
-            <Badge className="mb-4">Book a call</Badge>
-            <h2 id="book-title" className="mb-4 font-jakarta text-3xl font-bold text-brand-dark md:text-5xl">
-              Pick a time that suits you
-            </h2>
-            <p className="mx-auto max-w-2xl text-lg text-brand-gray">
-              A free 30-minute call to talk through your project, see Riley in action and agree on clear next steps.
-            </p>
-          </div>
-          <CalendlyEmbed />
-        </div>
-      </section>
+      {/* The "Book a call" calendar (#book) is rendered right after this page by the
+          Layout's BookingDock, so it stays preloaded across page changes. */}
 
       {/* FAQ Section */}
       <section className="py-24 bg-az-tint">

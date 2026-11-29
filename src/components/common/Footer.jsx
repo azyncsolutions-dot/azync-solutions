@@ -6,6 +6,7 @@ import { SiUpwork } from 'react-icons/si';
 import Button from '../ui/Button';
 import logo1 from '../../assets/logo1.jpeg';
 import { PHONE } from '../../data/site';
+import { bookingIntent } from '../../utils/calendly';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -46,7 +47,7 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <Link to="/contact#book" className="inline-flex items-center gap-2.5 text-sm text-brand-gray transition-colors hover:text-brand-blue">
+                <Link to="/contact#book" {...bookingIntent} className="inline-flex items-center gap-2.5 text-sm text-brand-gray transition-colors hover:text-brand-blue">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(33,150,243,0.12)] text-brand-blue">
                     <CalendarCheck size={15} />
                   </span>

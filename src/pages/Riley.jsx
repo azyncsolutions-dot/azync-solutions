@@ -7,6 +7,7 @@ import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 
 import TalkToRiley from '../components/ui/TalkToRiley';
+import { bookingIntent } from '../utils/calendly';
 import VoiceDemo from '../components/demos/VoiceDemo';
 import { videos } from '../data/videos';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -68,7 +69,7 @@ const Riley = () => {
 
             <div className="flex flex-wrap justify-center gap-4 mb-12">
               <TalkToRiley />
-              <Button to="/contact#book" variant="primary">Book a Call</Button>
+              <Button to="/contact#book" variant="primary" {...bookingIntent}>Book a Call</Button>
               <a href="https://www.upwork.com/freelancers/alis775?mp_source=share" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-inter font-medium rounded-[10px] transition-all duration-300 ease-out border-2 border-brand-border bg-white text-brand-dark hover:border-brand-blue py-3 px-6 text-sm">
                 Hire Us on Upwork
               </a>
@@ -230,7 +231,7 @@ const Riley = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <TalkToRiley tone="dark" />
-            <Button to="/contact#book" variant="primary">Book a Call</Button>
+            <Button to="/contact#book" variant="primary" {...bookingIntent}>Book a Call</Button>
             <a href="https://www.upwork.com/freelancers/alis775?mp_source=share" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-inter font-medium rounded-[10px] transition-all duration-300 ease-out border-2 border-white/20 bg-transparent text-white hover:bg-white/10 py-3 px-6 text-sm">Hire Us on Upwork</a>
           </div>
         </div>
