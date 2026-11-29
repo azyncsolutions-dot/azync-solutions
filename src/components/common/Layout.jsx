@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, useScroll } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { usePauseOffscreen } from '../../hooks/usePauseOffscreen';
 import { preloadContactPage } from '../../utils/calendly';
 import BookingDock from './BookingDock';
@@ -27,6 +27,17 @@ const usePreloadContactWhenIdle = () => {
   }, []);
 };
 
+// Start every new page at the top. Links to a section (/contact#book, /riley#preview) are
+// scrolled by their page instead, and Back/Forward keep the browser's own scroll restore.
+const useScrollToTopOnNavigate = () => {
+  const { pathname, hash } = useLocation();
+  const navType = useNavigationType();
+  useLayoutEffect(() => {
+    if (hash || navType === 'POP') return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, hash, navType]);
+};
+
 // Bound straight to scroll progress (no spring), so it costs nothing between scrolls.
 const ScrollProgress = () => {
   const { scrollYProgress } = useScroll();
@@ -43,6 +54,7 @@ const Layout = () => {
   const mainRef = useRef(null);
   usePauseOffscreen(mainRef);
   usePreloadContactWhenIdle();
+  useScrollToTopOnNavigate();
   return (
     <div className="flex flex-col min-h-screen">
       <ScrollProgress />
