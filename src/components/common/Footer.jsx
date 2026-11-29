@@ -1,11 +1,10 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, Phone, Mail, CalendarCheck } from 'lucide-react';
-import { FaLinkedin, FaInstagram, FaGithub } from 'react-icons/fa';
+import { FaLinkedin, FaInstagram, FaGithub, FaWhatsapp } from 'react-icons/fa';
 import { SiUpwork } from 'react-icons/si';
 import Button from '../ui/Button';
 import logo1 from '../../assets/logo1.jpeg';
-import { PHONE } from '../../data/site';
+import { PHONE, WHATSAPP_URL } from '../../data/site';
 import { bookingIntent } from '../../utils/calendly';
 
 const Footer = () => {
@@ -30,12 +29,22 @@ const Footer = () => {
               AI voice agents and software automation studio founded in March 2026. Building practical digital solutions for businesses worldwide.
             </p>
             <ul className="flex flex-col gap-2.5">
-              <li>
+              <li className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <a href={`tel:${PHONE.tel}`} className="inline-flex items-center gap-2.5 text-sm font-semibold text-white transition-colors hover:text-brand-blue">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(33,150,243,0.12)] text-brand-blue">
                     <Phone size={15} />
                   </span>
                   {PHONE.display}
+                </a>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Message us on WhatsApp at ${PHONE.display}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(37,211,102,0.12)] px-2.5 py-1 text-xs font-semibold text-[#25D366] ring-1 ring-[rgba(37,211,102,0.3)] transition-colors hover:bg-[rgba(37,211,102,0.2)]"
+                >
+                  <FaWhatsapp size={14} aria-hidden="true" />
+                  WhatsApp
                 </a>
               </li>
               <li>

@@ -1,10 +1,8 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowDown, CheckCircle2 } from 'lucide-react';
-import Button from '../ui/Button';
 import RevealText from '../ui/RevealText';
 import HeroConsole from '../hero/HeroConsole';
 import TalkToRiley from '../ui/TalkToRiley';
-import { bookingIntent } from '../../utils/calendly';
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery';
 
 const capabilities = ['24/7 AI call answering', 'Custom AI agents', 'Workflow & CRM automation'];
@@ -93,12 +91,6 @@ const HomeHero = () => {
               className="mt-2 flex flex-wrap items-center gap-3"
             >
               <TalkToRiley />
-              <Button to="/riley" variant="primary">
-                Explore Riley AI
-              </Button>
-              <Button to="/contact#book" variant="outline" {...bookingIntent}>
-                Book a Call
-              </Button>
             </motion.div>
 
             <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2" aria-label="What we build">

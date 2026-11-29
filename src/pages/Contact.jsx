@@ -1,19 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { Mail, MapPin, MessageSquare, Clock, ArrowRight, Phone, CalendarCheck } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { faqs } from '../data/faq';
-import { PHONE } from '../data/site';
+import { PHONE, WHATSAPP_URL } from '../data/site';
 import Badge from '../components/ui/Badge';
 
 const Contact = () => {
   const { register, handleSubmit, formState: { errors }, reset } = useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
   const { hash } = useLocation();
 
   // "Book a Call" buttons link to /contact#book — jump straight to the calendar.
@@ -120,10 +118,20 @@ const Contact = () => {
                     <Phone size={24} />
                   </div>
                   <div>
-                    <h4 className="font-jakarta font-bold text-brand-dark text-lg mb-1">Call Us</h4>
-                    <p className="text-brand-gray">
+                    <h4 className="font-jakarta font-bold text-brand-dark text-lg mb-1">Call or WhatsApp</h4>
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-brand-gray">
                       <a href={`tel:${PHONE.tel}`} className="hover:text-brand-blue transition-colors">
                         {PHONE.display}
+                      </a>
+                      <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Message us on WhatsApp at ${PHONE.display}`}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(37,211,102,0.1)] px-2.5 py-1 text-xs font-semibold text-[#128C4B] ring-1 ring-[rgba(37,211,102,0.3)] transition-colors hover:bg-[rgba(37,211,102,0.18)]"
+                      >
+                        <FaWhatsapp size={14} aria-hidden="true" />
+                        WhatsApp
                       </a>
                     </p>
                   </div>
@@ -136,8 +144,8 @@ const Contact = () => {
                   <div>
                     <h4 className="font-jakarta font-bold text-brand-dark text-lg mb-1">WhatsApp Us</h4>
                     <p className="text-brand-gray">
-                      <a href="https://wa.me/923091840168" target="_blank" rel="noopener noreferrer" className="hover:text-brand-blue transition-colors">
-                        +92 309 1840168
+                      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand-blue transition-colors">
+                        {PHONE.display}
                       </a>
                     </p>
                   </div>
@@ -256,53 +264,8 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* The "Book a call" calendar (#book) is rendered right after this page by the
-          Layout's BookingDock, so it stays preloaded across page changes. */}
-
-      {/* FAQ Section */}
-      <section className="py-24 bg-az-tint">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-3xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-jakarta font-bold text-brand-dark mb-4">
-              Frequently Asked Questions
-            </h2>
-            <div className="h-1 w-24 bg-brand-gradient mx-auto rounded-full"></div>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            {faqs.map((faq, index) => (
-              <div 
-                key={index} 
-                className={`border rounded-2xl transition-all duration-300 ${openFaq === index ? 'border-brand-blue shadow-sm' : 'border-brand-border hover:border-brand-blue/30'}`}
-              >
-                <button 
-                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full flex items-center justify-between p-6 text-left"
-                >
-                  <span className="font-jakarta font-bold text-brand-dark">{faq.question}</span>
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${openFaq === index ? 'bg-brand-blue text-white' : 'bg-brand-light text-brand-blue'}`}>
-                    <span className="text-xl leading-none">{openFaq === index ? '−' : '+'}</span>
-                  </div>
-                </button>
-                <AnimatePresence>
-                  {openFaq === index && (
-                    <motion.div 
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="p-6 pt-0 text-brand-gray leading-relaxed">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* The "Book a call" calendar (#book) and the FAQ below it are rendered right after
+          this page by the Layout's BookingDock, so the calendar stays preloaded across pages. */}
     </>
   );
 };
