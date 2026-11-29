@@ -138,20 +138,6 @@ const Contact = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[rgba(37,211,102,0.1)] text-[#25D366] flex items-center justify-center shrink-0">
-                    <FaWhatsapp size={24} />
-                  </div>
-                  <div>
-                    <h4 className="font-jakarta font-bold text-brand-dark text-lg mb-1">WhatsApp Us</h4>
-                    <p className="text-brand-gray">
-                      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand-blue transition-colors">
-                        {PHONE.display}
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-full bg-[rgba(33,150,243,0.1)] text-brand-blue flex items-center justify-center shrink-0">
                     <Clock size={24} />
                   </div>
