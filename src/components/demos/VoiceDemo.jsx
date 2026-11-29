@@ -3,51 +3,8 @@ import { PhoneCall, PhoneOff, Phone, Mic, ShieldCheck, CalendarCheck, Send } fro
 import { DemoRoot, Words, CheckBadge, Waveform, Segmented, Steps, AppIcon } from './kit';
 import { useDemo } from './useDemo';
 import { cn } from '../../utils/cn';
-
-const SCENARIOS = [
-  {
-    id: 'emergency',
-    label: 'AC emergency',
-    short: 'Emergency',
-    caller: { name: 'Maria J.', initials: 'MJ' },
-    priority: { label: 'Urgent', tone: 'bg-red-50 text-red-600 ring-red-200' },
-    slot: 'Today · 2:30 PM',
-    lines: [
-      ['riley', 'Northside Heating & Air, this is Riley. How can I help?'],
-      ['caller', "Our AC stopped working and it's 94° inside."],
-      ['riley', "I'll mark this urgent. A technician can be there at 2:30 today."],
-      ['caller', 'Perfect, thank you!'],
-    ],
-  },
-  {
-    id: 'tuneup',
-    label: 'Furnace tune-up',
-    short: 'Tune-up',
-    caller: { name: 'Dan B.', initials: 'DB' },
-    priority: { label: 'Routine', tone: 'bg-blue-50 text-az-blue ring-blue-200' },
-    slot: 'Thu · 10:00 AM',
-    lines: [
-      ['riley', 'Northside Heating & Air, this is Riley. How can I help?'],
-      ['caller', "I'd like a furnace tune-up before winter."],
-      ['riley', 'Happy to help. Thursday at 10 AM is open. Shall I book it?'],
-      ['caller', 'Yes, Thursday works.'],
-    ],
-  },
-  {
-    id: 'afterhours',
-    label: 'After-hours leak',
-    short: 'After hours',
-    caller: { name: 'Priya S.', initials: 'PS' },
-    priority: { label: 'Urgent', tone: 'bg-red-50 text-red-600 ring-red-200' },
-    slot: 'Tomorrow · 7:30 AM',
-    lines: [
-      ['riley', "Hi, this is Riley. We're closed, but I can help right now."],
-      ['caller', 'Water is leaking from my AC unit.'],
-      ['riley', "Switch it off at the thermostat. I'll book our first slot, 7:30 AM."],
-      ['caller', 'Great, thanks!'],
-    ],
-  },
-];
+import { buildScenarios, getTrade } from '../../data/rileyTrades';
+import { useBusinessProfile } from '../../utils/businessProfile';
 
 // 0 ringing · 1-4 one line each · 5 booked
 const DURATIONS = [1500, 2300, 2100, 2700, 1500, 3200];
@@ -82,8 +39,9 @@ const Orb = ({ ringing, size = 76 }) => (
   </span>
 );
 
-const VoiceDemo = ({ wide = false, debugStep }) => {
+const VoiceCall = ({ wide, debugStep, trade, business }) => {
   const [idx, setIdx] = useState(0);
+  const SCENARIOS = buildScenarios(trade.id, business);
   const sc = SCENARIOS[idx];
   const [rootRef, demo] = useDemo({
     length: DURATIONS.length,
@@ -167,7 +125,7 @@ const VoiceDemo = ({ wide = false, debugStep }) => {
           </div>
           {wide && (
             <span className="demo-pop inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200" style={{ animationDelay: '0.35s' }}>
-              <Send size={11} /> Tech notified
+              <Send size={11} /> {trade.notify}
             </span>
           )}
           <CheckBadge size={22} />
@@ -208,7 +166,9 @@ const VoiceDemo = ({ wide = false, debugStep }) => {
                 <Orb ringing={ringing} />
               </div>
               <div className="mt-3 font-jakarta text-lg font-extrabold text-az-ink">Riley</div>
-              <div className="text-[11px] text-slate-500">AI receptionist</div>
+              <div className="max-w-full truncate text-[11px] text-slate-500" title={business || trade.sample}>
+                {business || trade.sample}
+              </div>
               <Waveform className="mt-4 w-full px-2" bars={16} active={speaking} />
               <div className="mt-auto flex items-center gap-5">
                 {ringing ? (
@@ -248,6 +208,16 @@ const VoiceDemo = ({ wide = false, debugStep }) => {
       </div>
     </DemoRoot>
   );
+};
+
+/**
+ * Riley call demo. Riley greets callers as the visitor's business (set in the Riley
+ * page preview) with calls for their trade, or as a sample HVAC business by default.
+ * Remounted when the business changes, so the call starts over from the ring.
+ */
+const VoiceDemo = ({ wide = false, debugStep }) => {
+  const { name, trade } = useBusinessProfile();
+  return <VoiceCall key={`${trade}|${name}`} wide={wide} debugStep={debugStep} trade={getTrade(trade)} business={name} />;
 };
 
 export default VoiceDemo;

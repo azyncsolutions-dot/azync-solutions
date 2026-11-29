@@ -1,10 +1,10 @@
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import HomeHero from '../components/sections/HomeHero';
 import StatsBar from '../components/sections/StatsBar';
 import ServicesOverview from '../components/sections/ServicesOverview';
 import WhyChooseUs from '../components/sections/WhyChooseUs';
 import ProductShowcase from '../components/sections/ProductShowcase';
+import MissedCallCalculator from '../components/sections/MissedCallCalculator';
 import VideoShowcase from '../components/sections/VideoShowcase';
 import Testimonials from '../components/sections/Testimonials';
 import TechStack from '../components/sections/TechStack';
@@ -55,6 +55,7 @@ const Home = () => {
       <HomeHero />
       <StatsBar />
       <ProductShowcase />
+      <MissedCallCalculator />
       <VideoShowcase />
       <ServicesOverview />
       <WhyChooseUs />

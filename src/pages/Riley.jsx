@@ -1,4 +1,5 @@
-import React from 'react';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { PhoneCall, Cpu, CheckCircle2, ShieldCheck, Zap, Play, Clock, Flame, UserCheck } from 'lucide-react';
@@ -8,9 +9,9 @@ import Button from '../components/ui/Button';
 
 import TalkToRiley from '../components/ui/TalkToRiley';
 import { bookingIntent } from '../utils/calendly';
-import VoiceDemo from '../components/demos/VoiceDemo';
+import RileyPreview from '../components/sections/RileyPreview';
+import MissedCallCalculator from '../components/sections/MissedCallCalculator';
 import { videos } from '../data/videos';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 
 const rileyFilm = videos.find((v) => v.id === 'AZync_AI_Voice_Receptionist');
 
@@ -42,7 +43,15 @@ const features = [
 ];
 
 const Riley = () => {
-  const wideDemo = useMediaQuery('(min-width: 768px)');
+  const { hash } = useLocation();
+
+  // Links to /riley#preview (e.g. from the Home calculator) land on the personalised demo.
+  useEffect(() => {
+    if (hash !== '#preview') return undefined;
+    const t = setTimeout(() => document.getElementById('preview')?.scrollIntoView({ block: 'start' }), 0);
+    return () => clearTimeout(t);
+  }, [hash]);
+
   return (
     <>
       <Helmet>
@@ -107,28 +116,8 @@ const Riley = () => {
         </div>
       </section>
 
-      {/* Interactive call demo */}
-      <section className="bg-brand-light pb-24" aria-labelledby="riley-demo-title">
-        <div className="container mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
-          <div className="mb-10 text-center">
-            <Badge className="mb-4">Try it</Badge>
-            <h2 id="riley-demo-title" className="text-3xl md:text-5xl font-jakarta font-bold text-brand-dark mb-4">
-              Watch Riley work a call
-            </h2>
-            <p className="mx-auto max-w-2xl text-lg text-brand-gray">
-              Pick a scenario and watch Riley triage it and book the job. Then talk to Riley yourself in the live demo.
-            </p>
-          </div>
-          <div className="overflow-hidden rounded-[28px] bg-white p-1.5 shadow-[0_40px_100px_-40px_rgba(16,64,180,0.45)] ring-1 ring-az-line">
-            <div className="h-[440px] overflow-hidden rounded-[22px]">
-              <VoiceDemo wide={wideDemo} />
-            </div>
-          </div>
-          <div className="mt-8 flex justify-center">
-            <TalkToRiley>Talk to Riley yourself</TalkToRiley>
-          </div>
-        </div>
-      </section>
+      {/* Personalised call demo: "See Riley answer as your business" */}
+      <RileyPreview />
 
       {/* Problem & Solution */}
       <section className="py-24 bg-white">
@@ -138,15 +127,15 @@ const Riley = () => {
             <Card className="bg-red-50/50 border-red-100 p-8 md:p-10">
               <Badge className="mb-4 bg-red-100 text-red-700 border-red-200">The Problem</Badge>
               <h3 className="text-2xl font-jakarta font-bold text-gray-900 mb-4">
-                Missed Calls = Lost HVAC Revenue
+                Missed Calls = Lost Revenue
               </h3>
               <p className="text-gray-600 text-base leading-relaxed mb-4">
-                HVAC contractors lose up to 30% of high-margin emergency jobs simply because inbound calls go to voicemail after 5:00 PM or during peak summer/winter call spikes.
+                Every call that goes to voicemail after hours or during a busy rush is a customer who may never call back. They simply try the next business on the list.
               </p>
               <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center gap-2"><span className="text-red-500">✕</span> Homeowners call the next contractor if no one answers immediately.</li>
-                <li className="flex items-center gap-2"><span className="text-red-500">✕</span> Human answering services are expensive and lack technical HVAC knowledge.</li>
-                <li className="flex items-center gap-2"><span className="text-red-500">✕</span> Traditional phone trees frustrate callers with rigid voice menus.</li>
+                <li className="flex items-center gap-2"><span className="text-red-500">✕</span> Callers ring the next business if no one picks up.</li>
+                <li className="flex items-center gap-2"><span className="text-red-500">✕</span> Answering services are expensive and don't know your business.</li>
+                <li className="flex items-center gap-2"><span className="text-red-500">✕</span> Phone menus frustrate callers with rigid options.</li>
               </ul>
             </Card>
 
@@ -157,17 +146,20 @@ const Riley = () => {
                 Riley: 24/7 AI Voice Receptionist
               </h3>
               <p className="text-brand-gray text-base leading-relaxed mb-4">
-                Riley engages callers like an experienced front-desk receptionist. It understands HVAC problems, triages emergency service calls, gathers job site details, and schedules callbacks instantly.
+                Riley answers like an experienced front-desk receptionist. It understands what callers need, spots urgent requests, collects the details and books the appointment on the spot.
               </p>
               <ul className="space-y-2 text-sm text-brand-gray">
                 <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-green-500 shrink-0" /> Speaks naturally with human-like conversational voice AI.</li>
-                <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-green-500 shrink-0" /> Differentiates AC no-cool emergencies from routine maintenance.</li>
-                <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-green-500 shrink-0" /> Direct notification via SMS to on-call technicians.</li>
+                <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-green-500 shrink-0" /> Tells urgent calls apart from routine bookings.</li>
+                <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-green-500 shrink-0" /> Texts the call details straight to your team.</li>
               </ul>
             </Card>
           </div>
         </div>
       </section>
+
+      {/* What missed calls cost */}
+      <MissedCallCalculator previewHref="#preview" />
 
       {/* How it Works (3 Steps) */}
       <section className="py-24 bg-brand-light">
