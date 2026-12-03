@@ -3,6 +3,7 @@ import puppeteer from 'puppeteer-core';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { HIDDEN_PAGES } from '../src/data/site.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,7 +22,7 @@ const routes = [
   '/hire-us',
   '/privacy',
   '/terms'
-];
+].filter((route) => !HIDDEN_PAGES.includes(route));
 
 async function prerender() {
   console.log('🚀 Starting Static Site Prerendering...');

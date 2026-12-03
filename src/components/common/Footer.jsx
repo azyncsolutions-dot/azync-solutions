@@ -4,7 +4,7 @@ import { FaLinkedin, FaInstagram, FaGithub, FaWhatsapp } from 'react-icons/fa';
 import { SiUpwork } from 'react-icons/si';
 import Button from '../ui/Button';
 import logo1 from '../../assets/logo1.jpeg';
-import { PHONE, WHATSAPP_URL } from '../../data/site';
+import { PHONE, WHATSAPP_URL, isPageHidden } from '../../data/site';
 import { bookingIntent } from '../../utils/calendly';
 
 const Footer = () => {
@@ -84,9 +84,9 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <h4 className="font-jakarta font-bold text-white mb-6">Company</h4>
             <ul className="flex flex-col gap-4">
-              <li><Link to="/about" className="text-brand-gray hover:text-brand-blue text-sm transition-colors">About Us</Link></li>
+              {!isPageHidden('/about') && <li><Link to="/about" className="text-brand-gray hover:text-brand-blue text-sm transition-colors">About Us</Link></li>}
               <li><Link to="/portfolio" className="text-brand-gray hover:text-brand-blue text-sm transition-colors">Our Work</Link></li>
-              <li><Link to="/hire-us" className="text-brand-gray hover:text-brand-blue text-sm transition-colors">Hire Our Team</Link></li>
+              {!isPageHidden('/hire-us') && <li><Link to="/hire-us" className="text-brand-gray hover:text-brand-blue text-sm transition-colors">Hire Our Team</Link></li>}
               <li><Link to="/careers" className="text-brand-gray hover:text-brand-blue text-sm transition-colors">Careers</Link></li>
               <li><Link to="/blog" className="text-brand-gray hover:text-brand-blue text-sm transition-colors">Blog</Link></li>
             </ul>

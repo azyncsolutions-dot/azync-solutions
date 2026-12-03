@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import Button from '../ui/Button';
+import { isPageHidden } from '../../data/site';
 
 const WhyChooseUs = () => {
   const points = [
@@ -53,9 +54,11 @@ const WhyChooseUs = () => {
                 ))}
               </div>
               
-              <div className="mt-10">
-                <Button to="/about" variant="primary">Learn More About Us</Button>
-              </div>
+              {!isPageHidden('/about') && (
+                <div className="mt-10">
+                  <Button to="/about" variant="primary">Learn More About Us</Button>
+                </div>
+              )}
             </motion.div>
           </div>
 

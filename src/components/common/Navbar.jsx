@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../utils/cn';
 import Button from '../ui/Button';
 import { bookingIntent } from '../../utils/calendly';
+import { isPageHidden } from '../../data/site';
 const faviconLogo = '/logo-256.webp';
 
 const navLinks = [
@@ -17,7 +18,7 @@ const navLinks = [
   { name: 'Blog', path: '/blog' },
   { name: 'Hire Us', path: '/hire-us' },
   { name: 'Contact', path: '/contact' },
-];
+].filter((link) => !isPageHidden(link.path));
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);

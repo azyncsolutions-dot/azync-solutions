@@ -1,8 +1,9 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
 import Layout from './components/common/Layout';
+import { isPageHidden } from './data/site';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
@@ -45,14 +46,14 @@ const App = () => {
             {DemosPreview && <Route path="__demos" element={<DemosPreview />} />}
             <Route path="/" element={<Layout />}>
               <Route index element={<Home />} />
-              <Route path="about" element={<About />} />
+              <Route path="about" element={isPageHidden('/about') ? <Navigate to="/" replace /> : <About />} />
               <Route path="services" element={<Services />} />
               <Route path="portfolio" element={<Portfolio />} />
               <Route path="portfolio/:slug" element={<CaseStudy />} />
               <Route path="blog" element={<Blog />} />
               <Route path="blog/:slug" element={<BlogPost />} />
               <Route path="contact" element={<Contact />} />
-              <Route path="hire-us" element={<HireUs />} />
+              <Route path="hire-us" element={isPageHidden('/hire-us') ? <Navigate to="/" replace /> : <HireUs />} />
               <Route path="reviews" element={<Reviews />} />
               <Route path="riley" element={<Riley />} />
               <Route path="privacy" element={<Privacy />} />

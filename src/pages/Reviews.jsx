@@ -4,6 +4,7 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import worldDotsMap from '../assets/map/world-dots.svg';
 import { Star, BadgeCheck, Quote, Globe2, Users, Award, ArrowRight } from 'lucide-react';
 import Badge from '../components/ui/Badge';
+import { isPageHidden } from '../data/site';
 
 // ─── Review Data ──────────────────────────────────────────────────────────────
 const allReviews = [
@@ -613,14 +614,16 @@ const Reviews = () => {
               >
                 Start a Project <ArrowRight size={18} />
               </motion.a>
-              <motion.a
-                href="/hire-us"
-                whileHover={{ scale: 1.06, y: -3 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-bold px-8 py-4 rounded-xl hover:bg-white/15 transition-all"
-              >
-                Hire Our Team
-              </motion.a>
+              {!isPageHidden('/hire-us') && (
+                <motion.a
+                  href="/hire-us"
+                  whileHover={{ scale: 1.06, y: -3 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-bold px-8 py-4 rounded-xl hover:bg-white/15 transition-all"
+                >
+                  Hire Our Team
+                </motion.a>
+              )}
             </div>
           </motion.div>
         </div>
