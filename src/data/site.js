@@ -9,7 +9,7 @@ export const WHATSAPP_URL = 'https://wa.me/19296527430';
 
 // Pages temporarily hidden from the site: removed from the navbar, footer, in-page links,
 // sitemap and prerender, and their URLs redirect to Home. To bring a page back, delete it here.
-export const HIDDEN_PAGES = ['/about', '/hire-us'];
+export const HIDDEN_PAGES = [];
 export const isPageHidden = (path) => HIDDEN_PAGES.includes(path);
 
 // Calendly booking page (embedded on /contact#book; all "Book a Call" buttons point there).
