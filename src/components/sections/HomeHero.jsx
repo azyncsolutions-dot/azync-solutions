@@ -3,6 +3,7 @@ import { ArrowDown, CheckCircle2 } from 'lucide-react';
 import RevealText from '../ui/RevealText';
 import HeroConsole from '../hero/HeroConsole';
 import TalkToRiley from '../ui/TalkToRiley';
+import ChatWithSofia from '../ui/ChatWithSofia';
 import BookMeeting from '../ui/BookMeeting';
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery';
 
@@ -81,8 +82,8 @@ const HomeHero = () => {
               transition={{ delay: 0.55, type: 'spring', stiffness: 90, damping: 18 }}
               className="max-w-xl text-lg leading-relaxed text-brand-gray md:text-xl"
             >
-              We build intelligent 24/7 AI voice receptionists (like Riley for HVAC businesses), custom workflow automation, and high-performance web
-              applications.
+              We build intelligent 24/7 AI voice receptionists (like Riley for HVAC businesses), AI chat assistants (like Sofía for real estate), custom
+              workflow automation, and high-performance web applications.
             </motion.p>
 
             <motion.div
@@ -92,6 +93,7 @@ const HomeHero = () => {
               className="mt-2 flex flex-wrap items-center gap-3"
             >
               <TalkToRiley />
+              <ChatWithSofia />
               <BookMeeting />
             </motion.div>
 

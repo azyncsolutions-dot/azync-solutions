@@ -107,10 +107,13 @@ export const Steps = ({ steps, done, className }) => (
             <span
               className={cn(
                 'relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-500',
-                isDone ? 'bg-azync text-white shadow-[0_6px_16px_-6px_rgba(16,109,255,0.8)]' : isNow ? 'bg-white text-az-blue ring-2 ring-az-blue/40' : 'bg-white text-slate-300 ring-1 ring-az-line',
+                isDone
+                  ? 'bg-azync text-white shadow-[0_6px_16px_-6px_rgba(16,109,255,0.8)]'
+                  : isNow
+                    ? 'bg-white text-az-blue shadow-[0_6px_16px_-8px_rgba(16,109,255,0.55)] ring-2 ring-az-blue'
+                    : 'bg-white text-slate-300 ring-1 ring-az-line',
               )}
             >
-              {isNow && <span className="demo-ring absolute inset-0 rounded-full ring-2 ring-az-blue/40" />}
               <s.icon size={16} />
             </span>
             <span className={cn('text-[11px] font-semibold transition-colors duration-500', isDone || isNow ? 'text-az-ink' : 'text-slate-400')}>{s.label}</span>
