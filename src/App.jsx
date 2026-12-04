@@ -20,6 +20,7 @@ const Reviews = lazy(() => import('./pages/Reviews'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Riley = lazy(() => import('./pages/Riley'));
+const Sofia = lazy(() => import('./pages/Sofia'));
 // Dev-only frame inspector for the Remotion compositions (stripped from production builds)
 const FramesPreview = import.meta.env.DEV ? lazy(() => import('./dev/FramesPreview')) : null;
 const DemosPreview = import.meta.env.DEV ? lazy(() => import('./dev/DemosPreview')) : null;
@@ -56,6 +57,7 @@ const App = () => {
               <Route path="hire-us" element={isPageHidden('/hire-us') ? <Navigate to="/" replace /> : <HireUs />} />
               <Route path="reviews" element={<Reviews />} />
               <Route path="riley" element={<Riley />} />
+              <Route path="sofia" element={<Sofia />} />
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
               <Route path="*" element={<NotFound />} />

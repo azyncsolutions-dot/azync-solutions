@@ -6,6 +6,7 @@ import { HIDDEN_PAGES } from './src/data/site.js'
 const dynamicRoutes = [
   '/',
   '/riley',
+  '/sofia',
   '/about',
   '/services',
   '/portfolio',

@@ -11,6 +11,7 @@ const faviconLogo = '/logo-256.webp';
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'Riley AI', path: '/riley' },
+  { name: 'Sofía AI', path: '/sofia' },
   { name: 'About', path: '/about' },
   { name: 'Services', path: '/services' },
   { name: 'Portfolio', path: '/portfolio' },
@@ -53,7 +54,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
@@ -80,14 +81,14 @@ const Navbar = () => {
 
           {/* CTA & Mobile Toggle */}
           <div className="flex items-center gap-4">
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <Button to="/contact" variant="coral" className="py-2 px-5 text-sm" {...bookingIntent}>
                 Get a Free Quote
               </Button>
             </div>
             
             <button
-              className="md:hidden text-brand-dark p-2"
+              className="lg:hidden text-brand-dark p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -104,7 +105,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-white shadow-xl border-b border-brand-border md:hidden"
+            className="absolute top-full left-0 w-full bg-white shadow-xl border-b border-brand-border lg:hidden"
           >
             <div className="flex flex-col py-4 px-6 gap-4">
               {navLinks.map((link) => (

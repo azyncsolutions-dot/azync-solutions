@@ -13,6 +13,7 @@ const distDir = path.join(rootDir, 'dist');
 const routes = [
   '/',
   '/riley',
+  '/sofia',
   '/about',
   '/services',
   '/portfolio',
@@ -83,6 +84,8 @@ async function prerender() {
     });
 
     const page = await browser.newPage();
+    // Lets the app skip third-party widgets (the live Sofía chat) in the static snapshots.
+    await page.evaluateOnNewDocument(() => { window.__PRERENDER__ = true; });
 
     for (const route of routes) {
       const targetUrl = `http://localhost:4567${route}`;

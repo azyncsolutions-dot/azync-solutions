@@ -6,15 +6,16 @@ import { products } from '../../data/products';
 import { DEMOS } from '../demos';
 import RevealText from '../ui/RevealText';
 import TalkToRiley from '../ui/TalkToRiley';
+import ChatWithSofia from '../ui/ChatWithSofia';
 import { bookingIntent } from '../../utils/calendly';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { cn } from '../../utils/cn';
 
-const ProductCard = ({ product, index, isXL }) => {
+const ProductCard = ({ product, index, isXL, isMd }) => {
   const glowRef = useRef(null);
   const Icon = product.icon;
   const Demo = DEMOS[product.id];
-  const wide = isXL && product.variant === 'wide';
+  const wide = product.variant === 'wide' && (product.wideFrom === 'md' ? isMd : isXL);
 
   // Border spotlight: a pre-rendered glow that follows the cursor with transform only
   // (compositor-only, never repaints the card).
@@ -68,7 +69,8 @@ const ProductCard = ({ product, index, isXL }) => {
             ))}
           </ul>
           <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-            {product.live && <TalkToRiley tone="link" />}
+            {product.live === 'riley' && <TalkToRiley tone="link" />}
+            {product.live === 'sofia' && <ChatWithSofia tone="link" />}
             <Link
               to={product.cta.to}
               className="group/link inline-flex w-fit items-center gap-2 rounded-lg text-sm font-semibold text-az-ink transition-colors hover:text-az-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-az-blue focus-visible:ring-offset-4"
@@ -93,6 +95,7 @@ const Backdrop = () => (
 
 const ProductShowcase = ({ id = 'products', showFilmsLink = true }) => {
   const isXL = useMediaQuery('(min-width: 1280px)');
+  const isMd = useMediaQuery('(min-width: 768px)');
   return (
     <div className="bg-white px-2 py-4 sm:px-3 md:px-4 md:py-6">
       <section
@@ -131,7 +134,7 @@ const ProductShowcase = ({ id = 'products', showFilmsLink = true }) => {
               transition={{ delay: 0.25, type: 'spring', stiffness: 80, damping: 18 }}
             >
               <p className="text-lg leading-relaxed text-slate-600">
-                Try them. Pick a call for Riley, give the agent a task, send a lead through a workflow or add one to the pipeline.
+                Try them. Pick a call for Riley, browse homes with Sofía, give the agent a task or send a lead through a workflow.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
@@ -155,7 +158,7 @@ const ProductShowcase = ({ id = 'products', showFilmsLink = true }) => {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-6">
             {products.map((p, i) => (
-              <ProductCard key={p.id} product={p} index={i} isXL={isXL} />
+              <ProductCard key={p.id} product={p} index={i} isXL={isXL} isMd={isMd} />
             ))}
           </div>
 

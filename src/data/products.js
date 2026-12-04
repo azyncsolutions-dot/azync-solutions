@@ -1,8 +1,9 @@
-import { PhoneCall, Bot, Send, Workflow, SquareKanban, MessagesSquare } from 'lucide-react';
+import { PhoneCall, Bot, Send, Workflow, SquareKanban, MessagesSquare, House } from 'lucide-react';
 
 // Each product is paired with an interactive demo in src/components/demos (same id).
 // `variant` is the demo layout used on large screens; smaller screens always use the narrow layout.
-// `span` places the card in the 6-column bento grid (xl and up).
+// `span` places the card in the 6-column bento grid (xl and up); `wideFrom: 'md'` uses the wide
+// layout from tablet width up (for full-width cards). `live` adds the product's live-demo link.
 export const products = [
   {
     id: 'voice',
@@ -15,7 +16,7 @@ export const products = [
       'Answers every call on the first ring, day or night. Riley triages emergencies, books the job and texts your on-call tech the details.',
     tags: ['24/7 answering', 'Emergency triage', 'Auto-booking', 'SMS dispatch'],
     cta: { label: 'Explore Riley', to: '/riley' },
-    live: true,
+    live: 'riley',
   },
   {
     id: 'agent',
@@ -27,6 +28,20 @@ export const products = [
     description: 'Give it a goal in plain English. It plans the steps and works across your CRM, inbox and calendar until the task is done.',
     tags: ['Multi-step', 'Tool use', 'Your stack'],
     cta: { label: 'Build your agent', to: '/contact' },
+  },
+  {
+    id: 'sofia',
+    variant: 'wide',
+    wideFrom: 'md',
+    span: 'md:col-span-2 xl:col-span-6',
+    icon: House,
+    eyebrow: 'AI chat assistant · Real estate',
+    title: 'Sofía, the AI Real Estate Assistant',
+    description:
+      'Greets every visitor on your website, shows listings with photos and video tours, books viewings and puts serious buyers straight in touch with the agent.',
+    tags: ['Property showcase', 'Video tours', 'Viewing booking', 'Agent handoff'],
+    cta: { label: 'Explore Sofía', to: '/sofia' },
+    live: 'sofia',
   },
   {
     id: 'outreach',
